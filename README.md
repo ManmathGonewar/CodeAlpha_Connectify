@@ -204,3 +204,11 @@ This project is licensed under the **MIT License** (see the [LICENSE](file:///me
 - **Purpose**: Developed as a project showcase for a software development internship at **CodeAlpha**.
 - **Educational Use**: Highly recommended for college projects, university submissions, portfolios, or learning Full-Stack JavaScript development.
 - **Commercial Disclaimer**: While the MIT License permits commercial reuse and customization, this codebase was built primarily as a demonstration of skills. If you choose to adapt it for commercial businesses or production-grade products, we highly recommend performing thorough load testing, adding API rate-limiting, and employing external media storage hosting.
+
+---
+
+## 👤 Author & Owner
+
+- **Developer / Owner:** **Manmath Gonewar**
+- **Email:** [manmathgonewar@gmail.com](mailto:manmathgonewar@gmail.com)
+- **Role:** Full-Stack Developer & Project Lead
