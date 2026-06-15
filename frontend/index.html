@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connectify — Connect with the World</title>
+  <meta name="description" content="Connectify is a modern social media platform to share posts, connect with people, and follow your interests." />
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    .redirect-msg { color: var(--color-text-muted); font-size: var(--font-sm); }
+  </style>
+</head>
+<body>
+  <p class="redirect-msg"><span class="spinner"></span> Loading…</p>
+
+  <script>
+    // Redirect based on auth state
+    const token = localStorage.getItem('token');
+    window.location.replace(token ? '/feed.html' : '/login.html');
+  </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — Connectify</title>
+  <meta name="description" content="View and manage your Connectify profile, posts, followers and following." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/profile.css" />
+  <!-- Apply theme before paint to prevent flash -->
+  <script>
+    (function(){
+      var t = localStorage.getItem('theme') || 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ── Navbar ──────────────────────────────────────────── -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-inner">
+      <a href="/feed.html" class="navbar-brand" aria-label="Connectify Home">
+        <div class="navbar-logo" aria-hidden="true">
+          <img src="/images/logo.png" alt="Connectify Logo">
+        </div>
+        <span class="navbar-title">Connectify</span>
+      </a>
+
+      <div class="navbar-nav" role="list">
+        <a href="/feed.html" class="nav-link" id="nav-feed" role="listitem">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Feed</span>
+        </a>
+
+        <a href="#" class="nav-link active" id="nav-profile-link" role="listitem" aria-current="page">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>Profile</span>
+        </a>
+
+        <button id="logout-btn" class="nav-link" style="border:none;background:none;cursor:pointer;" aria-label="Log out">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Logout</span>
+        </button>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button id="theme-toggle-btn" class="theme-toggle-btn" title="Toggle theme" aria-label="Toggle theme">
+          <div class="theme-toggle-indicator"></div>
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="#" class="nav-avatar" id="nav-avatar" aria-label="My profile" title="View my profile">?</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Page ────────────────────────────────────────────── -->
+  <div class="profile-page page-wrapper">
+    <div class="container">
+      <div class="profile-layout">
+        <main class="profile-main" role="main">
+
+          <!-- Profile Header Card -->
+          <div class="profile-header-card">
+            <div class="profile-top">
+              <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="profile-avatar" aria-label="Profile avatar">?</div>
+              </div>
+
+              <div class="profile-info">
+                <h1 class="profile-name" id="profile-name">Loading…</h1>
+                <p class="profile-email" id="profile-email">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  &mdash;
+                </p>
+                <p class="profile-bio" id="profile-bio">&mdash;</p>
+                <p class="profile-joined" id="profile-joined">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  &mdash;
+                </p>
+              </div>
+
+              <div class="profile-actions" id="profile-actions">
+                <!-- Edit Profile or Follow button rendered by profile.js -->
+              </div>
+            </div>
+
+            <!-- Stats Row -->
+            <div class="profile-stats" role="list" aria-label="Profile statistics">
+              <div class="stat-box" role="listitem">
+                <span class="stat-number" id="stat-posts">—</span>
+                <span class="stat-label">Posts</span>
+              </div>
+              <div class="stat-box" role="listitem">
+                <span class="stat-number" id="stat-followers">—</span>
+                <span class="stat-label">Followers</span>
+              </div>
+              <div class="stat-box" role="listitem">
+                <span class="stat-number" id="stat-following">—</span>
+                <span class="stat-label">Following</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Posts -->
+          <div class="profile-posts-header">
+            <h2 class="profile-posts-title">Posts</h2>
+          </div>
+
+          <div id="profile-posts" aria-live="polite" aria-label="User posts">
+            <!-- Posts rendered by profile.js -->
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Edit Profile Modal ──────────────────────────────── -->
+  <div class="modal-overlay hidden" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Edit Profile</h2>
+        <button class="modal-close-btn" id="close-modal-btn" aria-label="Close modal">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="edit-form" class="modal-form" novalidate aria-label="Edit profile" enctype="multipart/form-data">
+        <div class="form-group">
+          <label for="edit-profile-pic" class="form-label">Profile Picture</label>
+          <input type="file" id="edit-profile-pic" class="form-control" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label for="edit-name" class="form-label">Full Name</label>
+          <input type="text" id="edit-name" class="form-control" placeholder="Your name" maxlength="100" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label for="edit-bio" class="form-label">Bio</label>
+          <textarea id="edit-bio" class="form-control" placeholder="Tell people about yourself…" rows="4" maxlength="300" aria-label="Bio"></textarea>
+          <span class="hint-text" style="font-size:11px;color:var(--color-text-faint)">Max 300 characters</span>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="cancel-modal-btn" class="btn btn-ghost btn-sm">Cancel</button>
+          <button type="submit" id="save-profile-btn" class="btn btn-primary btn-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Mobile Bottom Nav -->
+  <div class="mobile-bottom-nav" id="mobile-bottom-nav">
+    <button class="mobile-nav-btn" id="mobile-nav-feed">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Feed</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-nav-likes">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path>
+      </svg>
+      <span>Likes</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-nav-post">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="5" ry="5"></rect>
+        <line x1="12" y1="8" x2="12" y2="16"></line>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <span>Post</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-nav-followers">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
+        <circle cx="9" cy="7" r="4"></circle>
+        <path d="M23 21v-2a4 4 0 00-3-3.87"></path>
+        <path d="M16 3.13a4 4 0 010 7.75"></path>
+      </svg>
+      <span>Followers</span>
+    </button>
+    <button class="mobile-nav-btn" id="mobile-nav-profile">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Profile</span>
+    </button>
+  </div>
+
+  <!-- Bottom Sheets for Mobile -->
+  <!-- Create Post Sheet -->
+  <div class="bottom-sheet-backdrop" id="create-post-sheet-backdrop"></div>
+  <div class="bottom-sheet" id="create-post-sheet">
+    <div class="bottom-sheet-drag-handle"></div>
+    <div class="bottom-sheet-header">
+      <h3 class="bottom-sheet-title">Create Post</h3>
+      <button class="bottom-sheet-close-btn" id="close-create-post-sheet" aria-label="Close sheet">✕</button>
+    </div>
+    <div class="bottom-sheet-content">
+      <form id="sheet-post-form" enctype="multipart/form-data">
+        <textarea
+          id="sheet-post-content"
+          class="form-control"
+          placeholder="What's on your mind?..."
+          maxlength="1000"
+          rows="4"
+          style="margin-bottom:var(--space-4);"
+        ></textarea>
+        
+        <div class="image-upload-area" id="sheet-image-upload-area" style="margin-bottom:var(--space-4);">
+          <input type="file" id="sheet-post-image-input" accept="image/*" />
+          <div class="upload-placeholder" id="sheet-upload-placeholder">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <span>Attach a photo</span>
+          </div>
+          <div class="image-preview-wrap hidden" id="sheet-image-preview-wrap">
+            <img id="sheet-image-preview" src="" alt="Preview" />
+            <button type="button" class="remove-image-btn" id="sheet-remove-image-btn" aria-label="Remove image">✕</button>
+          </div>
+        </div>
+
+        <button type="submit" id="sheet-post-submit-btn" class="btn btn-primary btn-block">Post</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Likes Sheet -->
+  <div class="bottom-sheet-backdrop" id="likes-sheet-backdrop"></div>
+  <div class="bottom-sheet" id="likes-sheet">
+    <div class="bottom-sheet-drag-handle"></div>
+    <div class="bottom-sheet-header">
+      <h3 class="bottom-sheet-title">Likes Activity</h3>
+      <button class="bottom-sheet-close-btn" id="close-likes-sheet" aria-label="Close sheet">✕</button>
+    </div>
+    <div class="bottom-sheet-content" id="likes-sheet-content"></div>
+  </div>
+
+  <!-- Followers Sheet -->
+  <div class="bottom-sheet-backdrop" id="followers-sheet-backdrop"></div>
+  <div class="bottom-sheet" id="followers-sheet">
+    <div class="bottom-sheet-drag-handle"></div>
+    <div class="bottom-sheet-header">
+      <h3 class="bottom-sheet-title">Followers & Following</h3>
+      <button class="bottom-sheet-close-btn" id="close-followers-sheet" aria-label="Close sheet">✕</button>
+    </div>
+    <div class="sheet-tabs">
+      <button class="sheet-tab-btn active" id="sheet-tab-followers">Followers (<span id="followers-sheet-count">0</span>)</button>
+      <button class="sheet-tab-btn" id="sheet-tab-following">Following (<span id="following-sheet-count">0</span>)</button>
+    </div>
+    <div class="bottom-sheet-content" id="followers-sheet-content"></div>
+  </div>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/profile.js"></script>
+  <script>
+    setupThemeToggle();
+  </script>
+</body>
+</html>
