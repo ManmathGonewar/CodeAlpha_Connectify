@@ -872,16 +872,17 @@ a:hover { opacity: 0.8; }
   border-top-right-radius: var(--radius-xl);
   z-index: 2001;
   transform: translateY(100%);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
   max-height: 75vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.5);
+  box-shadow: none;
   padding-bottom: env(safe-area-inset-bottom);
 }
 
 .bottom-sheet.open {
   transform: translateY(0);
+  box-shadow: 0 -12px 35px rgba(0, 0, 0, 0.5);
 }
 
 .bottom-sheet-drag-handle {
